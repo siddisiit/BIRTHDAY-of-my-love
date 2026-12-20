@@ -1,0 +1,1827 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>For MOU — Birthday</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      /* Surfaces: neutral matte charcoal, zero purple, zero background gradients */
+      --bg-page: #0B0B0E;
+      --bg-surface: #131317;
+      --bg-surface-hover: #1A1A20;
+      --bg-glass: rgba(19, 19, 23, 0.72);
+      --border-subtle: #24242C;
+      --border-strong: #343440;
+
+      /* Text: solid high-contrast colors, zero gradient text */
+      --text-primary: #F4F4F6;
+      --text-secondary: #A1A1AA;
+      --text-muted: #71717A;
+
+      /* Single accent color: neon pink */
+      --accent: #FF2D87;
+      --accent-hover: #FF4798;
+      --accent-tint: rgba(255, 45, 135, 0.12);
+      --accent-border: rgba(255, 45, 135, 0.45);
+
+      /* 4-point spacing system */
+      --space-1: 4px;
+      --space-2: 8px;
+      --space-3: 12px;
+      --space-4: 16px;
+      --space-5: 20px;
+      --space-6: 24px;
+      --space-8: 32px;
+      --space-10: 40px;
+      --space-12: 48px;
+      --space-16: 64px;
+
+      /* Standardized corner radius */
+      --radius: 12px;
+      --radius-sm: 8px;
+
+      /* Typography scale */
+      --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      --text-display: clamp(32px, 5vw, 52px);
+      --text-h2: clamp(24px, 3.6vw, 34px);
+      --text-lead: clamp(18px, 2.2vw, 22px);
+      --text-body: 16px;
+      --text-sm: 14px;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+      --ease-spring: cubic-bezier(0.34, 1.45, 0.64, 1);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      background-color: var(--bg-page);
+      color: var(--text-primary);
+      font-family: var(--font-sans);
+      font-size: var(--text-body);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
+    /* Shell & scannable vertical centering */
+    .app-shell {
+      min-height: 100vh;
+      min-height: 100dvh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: var(--space-6) var(--space-4) var(--space-10);
+    }
+
+    .top-bar {
+      width: 100%;
+      max-width: 760px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-bottom: var(--space-6);
+      border-bottom: 1px solid var(--border-subtle);
+      margin-bottom: var(--space-8);
+    }
+
+    .step-label {
+      font-size: var(--text-sm);
+      font-weight: 600;
+      color: var(--text-muted);
+      letter-spacing: 0.04em;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .step-name {
+      font-size: var(--text-sm);
+      font-weight: 500;
+      color: var(--text-secondary);
+    }
+
+    /* Pages */
+    .page {
+      display: none;
+      width: 100%;
+      max-width: 760px;
+      flex: 1;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      gap: var(--space-8);
+    }
+
+    .page.active {
+      display: flex;
+      animation: pageEnter 380ms var(--ease-out) both;
+    }
+
+    @keyframes pageEnter {
+      from {
+        opacity: 0;
+        transform: translateY(12px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .stack-sm {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-3);
+      align-items: center;
+      max-width: 640px;
+    }
+
+    .stack-md {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-6);
+      align-items: center;
+      width: 100%;
+      max-width: 640px;
+    }
+
+    /* Typography hierarchy */
+    .display-title {
+      font-size: var(--text-display);
+      font-weight: 800;
+      line-height: 1.12;
+      letter-spacing: -0.025em;
+      color: var(--text-primary);
+    }
+
+    .h2-title {
+      font-size: var(--text-h2);
+      font-weight: 700;
+      line-height: 1.24;
+      letter-spacing: -0.02em;
+      color: var(--text-primary);
+    }
+
+    .lead-copy {
+      font-size: var(--text-lead);
+      font-weight: 500;
+      line-height: 1.55;
+      color: var(--text-secondary);
+      max-width: 560px;
+    }
+
+    .helper-copy {
+      font-size: var(--text-sm);
+      color: var(--text-muted);
+      line-height: 1.5;
+    }
+
+    .accent-text {
+      color: var(--accent);
+    }
+
+    /* Buttons: max 2 main CTAs per page, standardized 12px radius, zero glow */
+    .cta-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-4);
+      width: 100%;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-2);
+      font-family: var(--font-sans);
+      font-size: var(--text-body);
+      font-weight: 600;
+      line-height: 1;
+      padding: var(--space-4) var(--space-6);
+      border-radius: var(--radius);
+      border: 1px solid transparent;
+      cursor: pointer;
+      user-select: none;
+      touch-action: manipulation;
+      -webkit-tap-highlight-color: transparent;
+      transition:
+        transform 180ms var(--ease-out),
+        background-color 180ms ease,
+        border-color 180ms ease,
+        color 180ms ease;
+    }
+
+    .btn:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 3px;
+    }
+
+    .btn-primary {
+      background-color: var(--accent);
+      color: #FFFFFF;
+    }
+
+    .btn-primary:hover:not(:disabled) {
+      background-color: var(--accent-hover);
+      transform: translateY(-2px);
+    }
+
+    .btn-primary:active:not(:disabled) {
+      transform: translateY(0) scale(0.98);
+    }
+
+    .btn-secondary {
+      background-color: var(--bg-surface);
+      color: var(--text-primary);
+      border-color: var(--border-strong);
+    }
+
+    .btn-secondary:hover:not(:disabled) {
+      background-color: var(--bg-surface-hover);
+      border-color: var(--accent-border);
+      transform: translateY(-2px);
+    }
+
+    .btn-secondary:active:not(:disabled) {
+      transform: translateY(0) scale(0.98);
+    }
+
+    .btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+      transform: none;
+    }
+
+    /* Motion signaling interactivity on button icons */
+    .btn .icon-arrow-right {
+      transition: transform 180ms var(--ease-out);
+    }
+
+    .btn:hover:not(:disabled) .icon-arrow-right {
+      transform: translateX(4px);
+    }
+
+    .btn .icon-arrow-left {
+      transition: transform 180ms var(--ease-out);
+    }
+
+    .btn:hover:not(:disabled) .icon-arrow-left {
+      transform: translateX(-4px);
+    }
+
+    /* Page 1: Cover Heart */
+    .heart-stage {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: var(--space-3);
+    }
+
+    #heartCanvas {
+      cursor: pointer;
+      display: block;
+      transition: transform 240ms var(--ease-out);
+    }
+
+    #heartCanvas:hover {
+      transform: scale(1.02);
+    }
+
+    #heartCanvas:active {
+      transform: scale(0.98);
+    }
+
+    #heartCanvas.pulse {
+      animation: subtleBeat 1.8s ease-in-out infinite;
+    }
+
+    @keyframes subtleBeat {
+      0%, 100% { transform: scale(1); }
+      20% { transform: scale(1.025); }
+      40% { transform: scale(1); }
+    }
+
+    /* Page 2: Forever Question Arena */
+    .choice-arena {
+      position: relative;
+      width: 100%;
+      max-width: 540px;
+      min-height: 180px;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-4);
+      padding: var(--space-6);
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius);
+    }
+
+    #yesBtn {
+      position: relative;
+      z-index: 2;
+      transition:
+        transform 340ms var(--ease-spring),
+        background-color 180ms ease;
+    }
+
+    #noBtn {
+      position: relative;
+      z-index: 3;
+      white-space: nowrap;
+      transition:
+        transform 280ms var(--ease-out),
+        opacity 240ms ease,
+        background-color 180ms ease,
+        visibility 0s linear 0s;
+    }
+
+    #noBtn.vanished {
+      opacity: 0;
+      pointer-events: none;
+      visibility: hidden;
+      transition:
+        transform 280ms var(--ease-out),
+        opacity 240ms ease,
+        background-color 180ms ease,
+        visibility 0s linear 240ms;
+    }
+
+    .arena-hint {
+      min-height: 22px;
+      font-size: var(--text-sm);
+      color: var(--text-secondary);
+      transition: opacity 200ms ease;
+    }
+
+    /* Page 3: Birthday Message (Bold Neon Pink, ZERO text-shadow radiant glow) */
+    .editorial-asset-wrap {
+      width: 160px;
+      height: 160px;
+      border-radius: var(--radius);
+      overflow: hidden;
+      border: 1px solid var(--border-subtle);
+      background-color: var(--bg-page);
+      flex-shrink: 0;
+    }
+
+    .editorial-asset-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .letter-card {
+      width: 100%;
+      max-width: 640px;
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius);
+      padding: var(--space-8);
+      text-align: left;
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-6);
+    }
+
+    .neon-pink-msg {
+      color: var(--accent);
+      font-weight: 700;
+      font-size: var(--text-lead);
+      line-height: 1.6;
+    }
+
+    .neon-pink-signoff {
+      color: var(--accent);
+      font-weight: 800;
+      font-size: var(--text-display);
+      line-height: 1.15;
+      letter-spacing: -0.025em;
+      padding-top: var(--space-4);
+      border-top: 1px solid var(--border-subtle);
+    }
+
+    /* Page 4: Add Photos from Computer or Google Drive */
+    .caption-card {
+      width: 100%;
+      max-width: 680px;
+      text-align: left;
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-3);
+    }
+
+    .uploader-card {
+      width: 100%;
+      max-width: 680px;
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius);
+      padding: var(--space-6);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-6);
+    }
+
+    .dropzone {
+      border: 1.5px dashed var(--border-strong);
+      border-radius: var(--radius);
+      padding: var(--space-6);
+      background-color: var(--bg-page);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-4);
+      transition:
+        border-color 200ms ease,
+        background-color 200ms ease,
+        transform 200ms var(--ease-out);
+    }
+
+    .dropzone.dragover {
+      border-color: var(--accent);
+      background-color: var(--accent-tint);
+      transform: scale(1.01);
+    }
+
+    .source-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-4);
+    }
+
+    @media (max-width: 540px) {
+      .source-grid {
+        grid-template-columns: 1fr;
+      }
+      .letter-card {
+        padding: var(--space-6);
+      }
+    }
+
+    .source-tile {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      text-align: left;
+      gap: var(--space-2);
+      padding: var(--space-4);
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius);
+      color: var(--text-primary);
+      font-family: var(--font-sans);
+      cursor: pointer;
+      transition:
+        transform 180ms var(--ease-out),
+        border-color 180ms ease,
+        background-color 180ms ease;
+    }
+
+    .source-tile:hover {
+      border-color: var(--accent);
+      background-color: var(--bg-surface-hover);
+      transform: translateY(-2px);
+    }
+
+    .source-tile:active {
+      transform: translateY(0) scale(0.99);
+    }
+
+    .source-tile-head {
+      display: flex;
+      align-items: center;
+      gap: var(--space-2);
+      font-size: var(--text-body);
+      font-weight: 600;
+      color: var(--text-primary);
+    }
+
+    .source-tile-head svg {
+      color: var(--accent);
+      flex-shrink: 0;
+    }
+
+    .source-tile-desc {
+      font-size: var(--text-sm);
+      color: var(--text-secondary);
+      line-height: 1.45;
+    }
+
+    /* Thumbnail grid */
+    .thumb-section {
+      display: none;
+      flex-direction: column;
+      gap: var(--space-3);
+      text-align: left;
+    }
+
+    .thumb-section.has-items {
+      display: flex;
+    }
+
+    .thumb-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: var(--text-sm);
+      color: var(--text-secondary);
+    }
+
+    .text-action {
+      background: none;
+      border: none;
+      color: var(--text-secondary);
+      font-family: var(--font-sans);
+      font-size: var(--text-sm);
+      font-weight: 600;
+      cursor: pointer;
+      padding: var(--space-1) var(--space-2);
+      border-radius: var(--radius-sm);
+      transition: color 150ms ease, background-color 150ms ease;
+    }
+
+    .text-action:hover {
+      color: var(--accent);
+      background-color: var(--accent-tint);
+    }
+
+    .thumb-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(96px, 1fr));
+      gap: var(--space-3);
+    }
+
+    .thumb-item {
+      position: relative;
+      aspect-ratio: 1 / 1;
+      border-radius: var(--radius-sm);
+      overflow: hidden;
+      background-color: var(--bg-page);
+      border: 1px solid var(--border-subtle);
+      transition: transform 180ms var(--ease-out), border-color 180ms ease;
+    }
+
+    .thumb-item:hover {
+      transform: translateY(-2px);
+      border-color: var(--border-strong);
+    }
+
+    .thumb-item img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .thumb-remove {
+      position: absolute;
+      top: var(--space-1);
+      right: var(--space-1);
+      width: 24px;
+      height: 24px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-strong);
+      background-color: rgba(11, 11, 14, 0.85);
+      color: var(--text-primary);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      opacity: 0;
+      transition: opacity 150ms ease, border-color 150ms ease, color 150ms ease;
+    }
+
+    .thumb-item:hover .thumb-remove,
+    .thumb-item:focus-within .thumb-remove {
+      opacity: 1;
+    }
+
+    @media (hover: none) {
+      .thumb-remove {
+        opacity: 1;
+      }
+    }
+
+    .thumb-remove:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    /* Drive Panel (clean inline drawer inside uploader) */
+    .drive-panel {
+      display: none;
+      flex-direction: column;
+      gap: var(--space-4);
+      padding: var(--space-4);
+      background-color: var(--bg-page);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius);
+      text-align: left;
+    }
+
+    .drive-panel.open {
+      display: flex;
+      animation: pageEnter 220ms var(--ease-out) both;
+    }
+
+    .drive-textarea {
+      width: 100%;
+      min-height: 88px;
+      padding: var(--space-3);
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-sm);
+      color: var(--text-primary);
+      font-family: var(--font-sans);
+      font-size: var(--text-sm);
+      line-height: 1.5;
+      resize: vertical;
+      transition: border-color 150ms ease;
+    }
+
+    .drive-textarea:focus {
+      outline: none;
+      border-color: var(--accent);
+    }
+
+    .drive-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-3);
+    }
+
+    .status-msg {
+      font-size: var(--text-sm);
+      color: var(--text-secondary);
+      min-height: 20px;
+    }
+
+    .status-msg.error {
+      color: var(--accent);
+    }
+
+    /* Page 5: One-by-one Photo Viewer — each photo explicitly under neon pink glow */
+    .viewer-stage {
+      width: 100%;
+      max-width: 720px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: var(--space-6);
+    }
+
+    .photo-frame-wrap {
+      position: relative;
+      width: 100%;
+      display: flex;
+      justify-content: center;
+    }
+
+    .photo-frame {
+      position: relative;
+      width: 100%;
+      max-width: 660px;
+      aspect-ratio: 4 / 3;
+      max-height: 62vh;
+      background-color: var(--bg-surface);
+      border-radius: var(--radius);
+      border: 1px solid var(--border-subtle);
+      border-bottom: 2px solid var(--accent);
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      /* Specific requirement: each photo displayed one by one under neon pink glow */
+      box-shadow:
+        0 24px 48px -14px rgba(255, 45, 135, 0.55),
+        0 10px 24px -8px rgba(255, 45, 135, 0.35);
+      transition: transform 280ms var(--ease-out);
+    }
+
+    .photo-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      display: block;
+      background-color: #08080A;
+      animation: photoReveal 320ms var(--ease-out) both;
+    }
+
+    @keyframes photoReveal {
+      from {
+        opacity: 0;
+        transform: scale(0.985);
+      }
+      to {
+        opacity: 1;
+        transform: scale(1);
+      }
+    }
+
+    /* Sparing use of glass effect: strictly on the floating viewer dock */
+    .viewer-dock {
+      width: 100%;
+      max-width: 660px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-4);
+      padding: var(--space-3) var(--space-4);
+      background: var(--bg-glass);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius);
+    }
+
+    .photo-counter {
+      font-size: var(--text-sm);
+      font-weight: 600;
+      color: var(--text-secondary);
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+
+    /* Page 6: Finale */
+    .finale-asset-wrap {
+      width: 100%;
+      max-width: 480px;
+      aspect-ratio: 16 / 9;
+      border-radius: var(--radius);
+      overflow: hidden;
+      border: 1px solid var(--border-subtle);
+      background-color: var(--bg-page);
+    }
+
+    .finale-asset-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    /* Advanced Google Picker collapsible */
+    .picker-config {
+      border-top: 1px solid var(--border-subtle);
+      padding-top: var(--space-3);
+      font-size: var(--text-sm);
+      color: var(--text-muted);
+    }
+
+    .picker-config summary {
+      cursor: pointer;
+      color: var(--text-secondary);
+      font-weight: 500;
+      list-style: none;
+      display: flex;
+      align-items: center;
+      gap: var(--space-2);
+    }
+
+    .picker-config summary:hover {
+      color: var(--text-primary);
+    }
+
+    .picker-inputs {
+      margin-top: var(--space-3);
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: var(--space-2);
+    }
+
+    @media (max-width: 540px) {
+      .picker-inputs {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .text-input {
+      padding: var(--space-2) var(--space-3);
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-sm);
+      color: var(--text-primary);
+      font-family: var(--font-sans);
+      font-size: var(--text-sm);
+    }
+
+    .text-input:focus {
+      outline: none;
+      border-color: var(--accent);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <header class="top-bar" aria-label="Progress">
+      <span class="step-label" id="stepCounter">01 / 06</span>
+      <span class="step-name" id="stepTitle">Cover</span>
+    </header>
+
+    <!-- PAGE 1: Cover Page -->
+    <section class="page active" id="page1" aria-label="Cover page">
+      <div class="heart-stage">
+        <canvas id="heartCanvas" aria-label="A heart made of tiny i love you messages. Click to replay animation."></canvas>
+        <p class="helper-copy">Click the heart to replay the love bomb.</p>
+      </div>
+
+      <div class="stack-sm">
+        <h1 class="display-title">its the day <span class="accent-text">yayyy</span></h1>
+        <p class="lead-copy">Six short pages made for MOU — read your note and step through our photos from 2026.</p>
+      </div>
+
+      <div class="cta-row">
+        <button class="btn btn-primary" id="toPage2Btn" type="button">
+          Move next
+          <svg class="icon-arrow-right" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="5" y1="12" x2="19" y2="12"></line>
+            <polyline points="12 5 19 12 12 19"></polyline>
+          </svg>
+        </button>
+      </div>
+    </section>
+
+    <!-- PAGE 2: The Forever Question -->
+    <section class="page" id="page2" aria-label="Forever question">
+      <div class="stack-sm">
+        <p class="lead-copy">i love you, you love me too,</p>
+        <h1 class="display-title">will you be my forever?</h1>
+      </div>
+
+      <div class="choice-arena" id="choiceArena">
+        <button class="btn btn-primary" id="yesBtn" type="button">yayyy</button>
+        <button class="btn btn-secondary" id="noBtn" type="button">no im not sure</button>
+      </div>
+
+      <p class="arena-hint" id="arenaHint" aria-live="polite">Choose an answer to open your birthday message.</p>
+    </section>
+
+    <!-- PAGE 3: Birthday Message in Bold Neon Pink -->
+    <section class="page" id="page3" aria-label="Birthday message">
+      <div class="editorial-asset-wrap" id="keepsakeAssetWrap">
+        <img src="assets/keepsake-flower.jpg" alt="Minimalist dark charcoal and neon pink studio rose" onerror="this.parentElement.style.display='none'">
+      </div>
+
+      <article class="letter-card">
+        <p class="neon-pink-msg">
+          just imagine, how lucky i am, to have you in my life and get to celebrate 2 times a year.
+        </p>
+        <p class="neon-pink-msg">
+          the thing is, to celebrate my love for you, id not leave a single opportunity, every day id love you. ur my last effort, my last love and my forever.
+        </p>
+        <h1 class="neon-pink-signoff">
+          happy birthday MOU,<br>i love you
+        </h1>
+      </article>
+
+      <div class="cta-row">
+        <button class="btn btn-primary" id="toPage4Btn" type="button">
+          Add our photos
+          <svg class="icon-arrow-right" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="5" y1="12" x2="19" y2="12"></line>
+            <polyline points="12 5 19 12 12 19"></polyline>
+          </svg>
+        </button>
+      </div>
+    </section>
+
+    <!-- PAGE 4: Upload Photos (Computer or Google Drive) + Caption -->
+    <section class="page" id="page4" aria-label="Add photos">
+      <div class="caption-card">
+        <h1 class="h2-title">
+          see, its your birthday, last year i found you, and today we've come along this far, it makes me love you more, may you succeed in all your wishes, all your dreams come true, all o' em.
+        </h1>
+        <p class="helper-copy">
+          Add photos from your computer or Google Drive below, then step through them one by one.
+        </p>
+      </div>
+
+      <div class="uploader-card">
+        <div class="dropzone" id="dropzone">
+          <div class="source-grid">
+            <button class="source-tile" id="computerUploadBtn" type="button">
+              <span class="source-tile-head">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                  <polyline points="17 8 12 3 7 8"></polyline>
+                  <line x1="12" y1="3" x2="12" y2="15"></line>
+                </svg>
+                Add from computer
+              </span>
+              <span class="source-tile-desc">Pick multiple photos or drag and drop images here.</span>
+            </button>
+
+            <button class="source-tile" id="driveToggleBtn" type="button" aria-expanded="false" aria-controls="drivePanel">
+              <span class="source-tile-head">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path>
+                  <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path>
+                </svg>
+                Add from Google Drive
+              </span>
+              <span class="source-tile-desc">Paste shared Drive image links or launch Drive Picker.</span>
+            </button>
+          </div>
+          <input type="file" id="fileInput" accept="image/*" multiple hidden>
+          <p class="helper-copy">Saved locally in this browser so your gallery stays ready.</p>
+        </div>
+
+        <!-- Inline Google Drive Import Panel -->
+        <div class="drive-panel" id="drivePanel">
+          <label for="driveUrlsInput" class="step-name">Paste Google Drive photo share links (one per line)</label>
+          <textarea
+            id="driveUrlsInput"
+            class="drive-textarea"
+            placeholder="https://drive.google.com/file/d/1AbC.../view?usp=sharing"
+          ></textarea>
+          <div class="drive-actions">
+            <span class="helper-copy">Ensure link access is set to "Anyone with the link".</span>
+            <button class="btn btn-secondary" id="importDriveBtn" type="button">Import Drive links</button>
+          </div>
+
+          <details class="picker-config">
+            <summary>Optional: open Google Drive Picker window (requires Google Cloud keys)</summary>
+            <div class="picker-inputs">
+              <input type="text" id="gApiKey" class="text-input" placeholder="Google API Key">
+              <input type="text" id="gClientId" class="text-input" placeholder="OAuth Client ID (.apps.googleusercontent.com)">
+            </div>
+            <div style="margin-top: 12px;">
+              <button class="text-action" id="openGooglePickerBtn" type="button">Launch Google Drive Picker</button>
+            </div>
+          </details>
+        </div>
+
+        <p class="status-msg" id="uploadStatus" aria-live="polite"></p>
+
+        <!-- Uploaded Thumbnails -->
+        <div class="thumb-section" id="thumbSection">
+          <div class="thumb-header">
+            <span id="photoCountText">0 photos ready</span>
+            <button class="text-action" id="clearPhotosBtn" type="button">Clear all</button>
+          </div>
+          <div class="thumb-grid" id="thumbGrid"></div>
+        </div>
+      </div>
+
+      <div class="cta-row">
+        <button class="btn btn-primary" id="toPage5Btn" type="button" disabled>
+          View photos one by one
+          <svg class="icon-arrow-right" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="5" y1="12" x2="19" y2="12"></line>
+            <polyline points="12 5 19 12 12 19"></polyline>
+          </svg>
+        </button>
+      </div>
+    </section>
+
+    <!-- PAGE 5: Photo Showcase One by One Under Neon Pink Glow -->
+    <section class="page" id="page5" aria-label="Photo showcase">
+      <div class="viewer-stage">
+        <div class="photo-frame-wrap">
+          <div class="photo-frame" id="photoFrame">
+            <img id="activePhotoImg" src="" alt="Birthday memory photo" referrerpolicy="no-referrer">
+          </div>
+        </div>
+
+        <div class="viewer-dock">
+          <button class="btn btn-secondary" id="prevPhotoBtn" type="button">
+            <svg class="icon-arrow-left" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <line x1="19" y1="12" x2="5" y2="12"></line>
+              <polyline points="12 19 5 12 12 5"></polyline>
+            </svg>
+            Previous
+          </button>
+
+          <span class="photo-counter" id="photoCounter">1 / 1</span>
+
+          <button class="btn btn-primary" id="nextPhotoBtn" type="button">
+            <span id="nextPhotoLabel">Next photo</span>
+            <svg class="icon-arrow-right" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <line x1="5" y1="12" x2="19" y2="12"></line>
+              <polyline points="12 5 19 12 12 19"></polyline>
+            </svg>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- PAGE 6: Finale -->
+    <section class="page" id="page6" aria-label="2026 finale">
+      <div class="finale-asset-wrap" id="finaleAssetWrap">
+        <img src="assets/finale-ribbon.jpg" alt="Intertwined charcoal and neon pink studio ribbons" onerror="this.parentElement.style.display='none'">
+      </div>
+
+      <div class="stack-sm">
+        <p class="h2-title">thats how we met and ended 2026,</p>
+        <h1 class="display-title accent-text">more to go.</h1>
+        <p class="lead-copy" id="finaleSummary">Every uploaded memory stays ready here whenever you want to look back.</p>
+      </div>
+
+      <div class="cta-row">
+        <button class="btn btn-secondary" id="backToGalleryBtn" type="button">Review photos</button>
+        <button class="btn btn-primary" id="replayStartBtn" type="button">
+          Replay from start
+          <svg class="icon-arrow-right" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polyline points="1 4 1 10 7 10"></polyline>
+            <path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"></path>
+          </svg>
+        </button>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    /* ==========================================================
+       Navigation & Page Metadata
+       ========================================================== */
+    const PAGES = [
+      { id: 'page1', step: '01 / 06', title: 'Cover' },
+      { id: 'page2', step: '02 / 06', title: 'Question' },
+      { id: 'page3', step: '03 / 06', title: 'Birthday Note' },
+      { id: 'page4', step: '04 / 06', title: 'Our Photos' },
+      { id: 'page5', step: '05 / 06', title: 'Moments' },
+      { id: 'page6', step: '06 / 06', title: '2026' }
+    ];
+
+    const stepCounterEl = document.getElementById('stepCounter');
+    const stepTitleEl = document.getElementById('stepTitle');
+    let currentPageId = 'page1';
+
+    function showPage(id) {
+      currentPageId = id;
+      const meta = PAGES.find(p => p.id === id) || PAGES[0];
+      stepCounterEl.textContent = meta.step;
+      stepTitleEl.textContent = meta.title;
+
+      document.querySelectorAll('.page').forEach(section => {
+        section.classList.toggle('active', section.id === id);
+      });
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+
+      if (id === 'page2') {
+        requestAnimationFrame(updateChoicePositions);
+      }
+      if (id === 'page5') {
+        renderActivePhoto();
+      }
+      if (id === 'page6') {
+        const summary = document.getElementById('finaleSummary');
+        summary.textContent = photos.length > 0
+          ? `${photos.length} ${photos.length === 1 ? 'photo' : 'photos'} from how we met through the end of 2026 — saved here to revisit anytime.`
+          : 'Your birthday note and timeline from 2026 — saved here to revisit anytime.';
+      }
+    }
+
+    /* ==========================================================
+       Page 1: Heart Made of Tiny "i love you" Texts
+       ========================================================== */
+    const heartCanvas = document.getElementById('heartCanvas');
+    const ctx = heartCanvas.getContext('2d');
+    const HEART_WORD = 'i love you';
+    const ACCENT_ALPHAS = [0.48, 0.7, 0.88, 1];
+    let heartWords = [];
+    let heartW = 0;
+    let heartH = 0;
+    let startTime = 0;
+    let animFrame = 0;
+
+    function buildHeart() {
+      const maxWidth = Math.min(window.innerWidth * 0.9, (window.innerHeight - 280) / 0.92, 460);
+      heartW = Math.max(Math.floor(maxWidth), 260);
+      const scale = (heartW - 16) / 32;
+
+      const pts = [];
+      for (let i = 0; i < 420; i++) {
+        const t = (i / 420) * Math.PI * 2;
+        pts.push({
+          x: 16 * Math.pow(Math.sin(t), 3),
+          y: -(13 * Math.cos(t) - 5 * Math.cos(2 * t) - 2 * Math.cos(3 * t) - Math.cos(4 * t))
+        });
+      }
+
+      const minY = Math.min(...pts.map(p => p.y));
+      const maxY = Math.max(...pts.map(p => p.y));
+      pts.forEach(p => {
+        p.x = p.x * scale + heartW / 2;
+        p.y = (p.y - minY) * scale + 8;
+      });
+      heartH = Math.ceil((maxY - minY) * scale + 16);
+
+      const dpr = window.devicePixelRatio || 1;
+      heartCanvas.width = heartW * dpr;
+      heartCanvas.height = heartH * dpr;
+      heartCanvas.style.width = heartW + 'px';
+      heartCanvas.style.height = heartH + 'px';
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+      const fontSize = Math.max(7.5, heartW / 42);
+      ctx.font = `700 ${fontSize}px 'Plus Jakarta Sans', sans-serif`;
+      ctx.textBaseline = 'middle';
+
+      const wordW = ctx.measureText(HEART_WORD).width;
+      const gap = fontSize * 0.34;
+      heartWords = [];
+
+      for (let y = 8 + fontSize * 0.65; y < heartH - 8; y += fontSize * 1.18) {
+        const xs = [];
+        for (let i = 0; i < pts.length; i++) {
+          const a = pts[i];
+          const b = pts[(i + 1) % pts.length];
+          if ((a.y <= y && b.y > y) || (b.y <= y && a.y > y)) {
+            xs.push(a.x + ((y - a.y) / (b.y - a.y)) * (b.x - a.x));
+          }
+        }
+        xs.sort((a, b) => a - b);
+
+        for (let i = 0; i + 1 < xs.length; i += 2) {
+          const left = xs[i];
+          const span = xs[i + 1] - left;
+          const count = Math.floor((span + gap) / (wordW + gap));
+
+          const pushWord = (x) => {
+            heartWords.push({
+              x,
+              y,
+              alphaTier: ACCENT_ALPHAS[Math.floor(Math.random() * ACCENT_ALPHAS.length)],
+              delay: Math.random() * 550
+            });
+          };
+
+          if (count >= 2) {
+            for (let k = 0; k < count; k++) {
+              pushWord(left + (k * (span - wordW)) / (count - 1));
+            }
+          } else if (span > wordW * 0.45) {
+            pushWord(left + (span - wordW) / 2);
+          }
+        }
+      }
+    }
+
+    function drawLoveBomb(now) {
+      const elapsed = now - startTime;
+      let complete = true;
+      ctx.clearRect(0, 0, heartW, heartH);
+
+      const wordW = ctx.measureText(HEART_WORD).width;
+      const cx = heartW / 2 - wordW / 2;
+      const cy = heartH / 2;
+
+      for (const item of heartWords) {
+        const p = Math.min(Math.max((elapsed - item.delay) / 880, 0), 1);
+        if (p < 1) complete = false;
+
+        // Crisp back-out easing for the burst
+        const ease = 1 + 2.4 * Math.pow(p - 1, 3) + 1.4 * Math.pow(p - 1, 2);
+        ctx.globalAlpha = p * item.alphaTier;
+        ctx.fillStyle = '#FF2D87';
+        ctx.fillText(HEART_WORD, cx + (item.x - cx) * ease, cy + (item.y - cy) * ease);
+      }
+      ctx.globalAlpha = 1;
+
+      if (complete) {
+        heartCanvas.classList.add('pulse');
+      } else {
+        animFrame = requestAnimationFrame(drawLoveBomb);
+      }
+    }
+
+    function triggerLoveBomb() {
+      cancelAnimationFrame(animFrame);
+      heartCanvas.classList.remove('pulse');
+      startTime = performance.now();
+      animFrame = requestAnimationFrame(drawLoveBomb);
+    }
+
+    let heartBooted = false;
+    function initHeart() {
+      if (heartBooted) return;
+      heartBooted = true;
+      buildHeart();
+      triggerLoveBomb();
+    }
+
+    if (document.fonts && document.fonts.load) {
+      document.fonts.load("700 12px 'Plus Jakarta Sans'").then(initHeart, initHeart);
+    }
+    setTimeout(initHeart, 1000);
+
+    heartCanvas.addEventListener('click', triggerLoveBomb);
+
+    let lastViewportWidth = window.innerWidth;
+    window.addEventListener('resize', () => {
+      if (Math.abs(window.innerWidth - lastViewportWidth) > 2) {
+        lastViewportWidth = window.innerWidth;
+        buildHeart();
+        triggerLoveBomb();
+      }
+      if (currentPageId === 'page2') updateChoicePositions();
+    });
+
+    document.getElementById('toPage2Btn').addEventListener('click', () => showPage('page2'));
+
+    /* ==========================================================
+       Page 2: Forever Question ("no" never works, "yayyy" grows closer)
+       ========================================================== */
+    const choiceArena = document.getElementById('choiceArena');
+    const yesBtn = document.getElementById('yesBtn');
+    const noBtn = document.getElementById('noBtn');
+    const arenaHint = document.getElementById('arenaHint');
+
+    const MAX_NO_TRIES = 5;
+    let noTries = 0;
+    let lastNoTimestamp = 0;
+
+    const NO_MESSAGES = [
+      'Choose an answer to open your birthday message.',
+      'Not that one — look closely at the pink button.',
+      'Still not an option. Moving the right choice closer.',
+      'Getting warmer — only one answer leads forward.',
+      'Almost gone now.',
+      'Only yayyy remains.'
+    ];
+
+    function updateChoicePositions() {
+      const p = noTries / MAX_NO_TRIES;
+      const arenaW = choiceArena.clientWidth;
+      const yesBaseCenter = yesBtn.offsetLeft + yesBtn.offsetWidth / 2;
+      const toCenter = arenaW / 2 - yesBaseCenter;
+      const maxScale = Math.min(1.85, (arenaW * 0.78) / Math.max(yesBtn.offsetWidth, 1));
+      const scale = 1 + (maxScale - 1) * p;
+
+      yesBtn.style.transform = `translateX(${toCenter * p}px) scale(${scale})`;
+
+      if (noTries >= MAX_NO_TRIES) {
+        noBtn.classList.add('vanished');
+        noBtn.style.opacity = '0';
+        noBtn.style.transform = 'translateX(36px) scale(0.4)';
+        noBtn.disabled = true;
+        noBtn.setAttribute('aria-hidden', 'true');
+      } else {
+        noBtn.classList.remove('vanished');
+        noBtn.disabled = false;
+        noBtn.removeAttribute('aria-hidden');
+        noBtn.style.opacity = String(1 - p * 0.75);
+        noBtn.style.transform = `translateX(${28 * p}px) scale(${1 - p * 0.42})`;
+      }
+
+      arenaHint.textContent = NO_MESSAGES[noTries] || NO_MESSAGES[NO_MESSAGES.length - 1];
+    }
+
+    function resetQuestionState() {
+      noTries = 0;
+      lastNoTimestamp = 0;
+      updateChoicePositions();
+    }
+
+    noBtn.addEventListener('click', (event) => {
+      event.preventDefault();
+      lastNoTimestamp = Date.now();
+      if (noTries < MAX_NO_TRIES) {
+        noTries += 1;
+      }
+      updateChoicePositions();
+    });
+
+    yesBtn.addEventListener('click', () => {
+      // Prevent accidental double tap right after "no" vanishes
+      if (Date.now() - lastNoTimestamp < 320) return;
+      showPage('page3');
+    });
+
+    document.getElementById('toPage4Btn').addEventListener('click', () => showPage('page4'));
+
+    /* ==========================================================
+       Page 4 & 5: Photo Storage (IndexedDB) + Computer & Google Drive
+       ========================================================== */
+    const DB_NAME = 'mou-birthday-gallery-v1';
+    const STORE_NAME = 'photos';
+    let photos = []; // Array of { id, kind: 'blob' | 'drive', blob?, url?, name, createdAt }
+    let activePhotoIndex = 0;
+
+    function openGalleryDb() {
+      return new Promise((resolve, reject) => {
+        const req = indexedDB.open(DB_NAME, 1);
+        req.onupgradeneeded = () => {
+          const db = req.result;
+          if (!db.objectStoreNames.contains(STORE_NAME)) {
+            db.createObjectStore(STORE_NAME, { keyPath: 'id' });
+          }
+        };
+        req.onsuccess = () => resolve(req.result);
+        req.onerror = () => reject(req.error);
+      });
+    }
+
+    async function savePhotoRecord(record) {
+      try {
+        const db = await openGalleryDb();
+        const tx = db.transaction(STORE_NAME, 'readwrite');
+        tx.objectStore(STORE_NAME).put(record);
+      } catch (err) {
+        console.warn('IndexedDB save skipped:', err);
+      }
+    }
+
+    async function deletePhotoRecord(id) {
+      try {
+        const db = await openGalleryDb();
+        const tx = db.transaction(STORE_NAME, 'readwrite');
+        tx.objectStore(STORE_NAME).delete(id);
+      } catch (err) {
+        console.warn('IndexedDB delete skipped:', err);
+      }
+    }
+
+    async function clearPhotoStore() {
+      try {
+        const db = await openGalleryDb();
+        const tx = db.transaction(STORE_NAME, 'readwrite');
+        tx.objectStore(STORE_NAME).clear();
+      } catch (err) {
+        console.warn('IndexedDB clear skipped:', err);
+      }
+    }
+
+    async function loadSavedPhotos() {
+      try {
+        const db = await openGalleryDb();
+        const tx = db.transaction(STORE_NAME, 'readonly');
+        const req = tx.objectStore(STORE_NAME).getAll();
+        req.onsuccess = () => {
+          const rows = (req.result || []).sort((a, b) => a.createdAt - b.createdAt);
+          photos = rows.map(row => ({
+            ...row,
+            previewUrl: row.kind === 'blob' && row.blob ? URL.createObjectURL(row.blob) : row.url
+          }));
+          renderThumbnailGrid();
+        };
+      } catch (err) {
+        console.warn('IndexedDB load skipped:', err);
+      }
+    }
+
+    const fileInput = document.getElementById('fileInput');
+    const dropzone = document.getElementById('dropzone');
+    const computerUploadBtn = document.getElementById('computerUploadBtn');
+    const driveToggleBtn = document.getElementById('driveToggleBtn');
+    const drivePanel = document.getElementById('drivePanel');
+    const driveUrlsInput = document.getElementById('driveUrlsInput');
+    const importDriveBtn = document.getElementById('importDriveBtn');
+    const uploadStatus = document.getElementById('uploadStatus');
+    const thumbSection = document.getElementById('thumbSection');
+    const thumbGrid = document.getElementById('thumbGrid');
+    const photoCountText = document.getElementById('photoCountText');
+    const clearPhotosBtn = document.getElementById('clearPhotosBtn');
+    const toPage5Btn = document.getElementById('toPage5Btn');
+
+    function setUploadStatus(msg, isError = false) {
+      uploadStatus.textContent = msg;
+      uploadStatus.classList.toggle('error', isError);
+    }
+
+    function renderThumbnailGrid() {
+      thumbGrid.innerHTML = '';
+      thumbSection.classList.toggle('has-items', photos.length > 0);
+      toPage5Btn.disabled = photos.length === 0;
+      photoCountText.textContent = `${photos.length} ${photos.length === 1 ? 'photo' : 'photos'} ready`;
+
+      photos.forEach((item, index) => {
+        const card = document.createElement('div');
+        card.className = 'thumb-item';
+
+        const img = document.createElement('img');
+        img.referrerPolicy = 'no-referrer';
+        img.src = item.previewUrl;
+        img.alt = item.name || `Photo ${index + 1}`;
+        img.loading = 'lazy';
+
+        const removeBtn = document.createElement('button');
+        removeBtn.type = 'button';
+        removeBtn.className = 'thumb-remove';
+        removeBtn.setAttribute('aria-label', `Remove photo ${index + 1}`);
+        removeBtn.innerHTML = `
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        `;
+        removeBtn.addEventListener('click', () => removePhotoAt(index));
+
+        card.appendChild(img);
+        card.appendChild(removeBtn);
+        thumbGrid.appendChild(card);
+      });
+    }
+
+    function removePhotoAt(index) {
+      const removed = photos.splice(index, 1)[0];
+      if (removed) {
+        if (removed.kind === 'blob' && removed.previewUrl) {
+          URL.revokeObjectURL(removed.previewUrl);
+        }
+        deletePhotoRecord(removed.id);
+      }
+      if (activePhotoIndex >= photos.length) {
+        activePhotoIndex = Math.max(0, photos.length - 1);
+      }
+      renderThumbnailGrid();
+      setUploadStatus(photos.length === 0 ? '' : `${photos.length} ${photos.length === 1 ? 'photo' : 'photos'} in gallery.`);
+    }
+
+    function handleLocalFiles(fileList) {
+      const files = Array.from(fileList || []).filter(f => f.type.startsWith('image/'));
+      if (files.length === 0) {
+        setUploadStatus('Select valid image files (JPG, PNG, WebP, or GIF).', true);
+        return;
+      }
+
+      const baseTime = Date.now();
+      files.forEach((file, idx) => {
+        const id = `local-${baseTime}-${idx}-${Math.random().toString(36).slice(2, 7)}`;
+        const previewUrl = URL.createObjectURL(file);
+        const record = {
+          id,
+          kind: 'blob',
+          blob: file,
+          name: file.name,
+          createdAt: baseTime + idx
+        };
+        photos.push({ ...record, previewUrl });
+        savePhotoRecord(record);
+      });
+
+      renderThumbnailGrid();
+      setUploadStatus(`Added ${files.length} ${files.length === 1 ? 'photo' : 'photos'} from your computer.`);
+    }
+
+    computerUploadBtn.addEventListener('click', () => fileInput.click());
+    fileInput.addEventListener('change', () => {
+      if (fileInput.files && fileInput.files.length > 0) {
+        handleLocalFiles(fileInput.files);
+        fileInput.value = '';
+      }
+    });
+
+    dropzone.addEventListener('dragover', (e) => {
+      e.preventDefault();
+      dropzone.classList.add('dragover');
+    });
+    dropzone.addEventListener('dragleave', () => dropzone.classList.remove('dragover'));
+    dropzone.addEventListener('drop', (e) => {
+      e.preventDefault();
+      dropzone.classList.remove('dragover');
+      if (e.dataTransfer && e.dataTransfer.files) {
+        handleLocalFiles(e.dataTransfer.files);
+      }
+    });
+
+    driveToggleBtn.addEventListener('click', () => {
+      const nextOpen = !drivePanel.classList.contains('open');
+      drivePanel.classList.toggle('open', nextOpen);
+      driveToggleBtn.setAttribute('aria-expanded', String(nextOpen));
+      if (nextOpen) driveUrlsInput.focus();
+    });
+
+    function extractDriveIds(rawText) {
+      const tokens = rawText.split(/[\s,]+/).filter(Boolean);
+      const ids = [];
+      let sawFolderLink = false;
+
+      for (const token of tokens) {
+        if (token.includes('/folders/')) {
+          sawFolderLink = true;
+          continue;
+        }
+        let match =
+          token.match(/\/file\/d\/([a-zA-Z0-9_-]{15,})/) ||
+          token.match(/\/d\/([a-zA-Z0-9_-]{15,})/) ||
+          token.match(/[?&]id=([a-zA-Z0-9_-]{15,})/) ||
+          token.match(/^([a-zA-Z0-9_-]{24,})$/);
+
+        if (match && match[1] && !ids.includes(match[1])) {
+          ids.push(match[1]);
+        }
+      }
+      return { ids, sawFolderLink };
+    }
+
+    function resolveWorkingDriveImage(fileId) {
+      const candidates = [
+        `https://lh3.googleusercontent.com/d/${fileId}=w1600`,
+        `https://drive.google.com/thumbnail?id=${fileId}&sz=w1600`,
+        `https://drive.google.com/uc?export=view&id=${fileId}`
+      ];
+
+      return new Promise((resolve, reject) => {
+        let idx = 0;
+        const attempt = () => {
+          if (idx >= candidates.length) {
+            reject(new Error('Drive image could not load'));
+            return;
+          }
+          const candidateUrl = candidates[idx++];
+          const probe = new Image();
+          probe.referrerPolicy = 'no-referrer';
+          probe.onload = () => resolve(candidateUrl);
+          probe.onerror = attempt;
+          probe.src = candidateUrl;
+        };
+        attempt();
+      });
+    }
+
+    importDriveBtn.addEventListener('click', async () => {
+      const raw = driveUrlsInput.value.trim();
+      if (!raw) {
+        setUploadStatus('Paste at least one Google Drive photo link first.', true);
+        return;
+      }
+
+      const { ids, sawFolderLink } = extractDriveIds(raw);
+      if (ids.length === 0) {
+        setUploadStatus(
+          sawFolderLink
+            ? 'Folder links cannot be read directly — open the folder and copy individual photo links.'
+            : 'No valid Google Drive file links found. Check the link format and try again.',
+          true
+        );
+        return;
+      }
+
+      importDriveBtn.disabled = true;
+      setUploadStatus(`Importing ${ids.length} ${ids.length === 1 ? 'photo' : 'photos'} from Google Drive...`);
+
+      let added = 0;
+      let failed = 0;
+      const baseTime = Date.now();
+
+      for (let i = 0; i < ids.length; i++) {
+        const fileId = ids[i];
+        try {
+          const workingUrl = await resolveWorkingDriveImage(fileId);
+          const id = `drive-${fileId}-${baseTime + i}`;
+          const record = {
+            id,
+            kind: 'drive',
+            url: workingUrl,
+            name: `Google Drive photo (${fileId.slice(0, 6)})`,
+            createdAt: baseTime + i
+          };
+          photos.push({ ...record, previewUrl: workingUrl });
+          savePhotoRecord(record);
+          added++;
+        } catch {
+          failed++;
+        }
+      }
+
+      importDriveBtn.disabled = false;
+      renderThumbnailGrid();
+
+      if (added > 0 && failed === 0) {
+        driveUrlsInput.value = '';
+        setUploadStatus(`Imported ${added} ${added === 1 ? 'photo' : 'photos'} from Google Drive.`);
+      } else if (added > 0 && failed > 0) {
+        setUploadStatus(`Imported ${added}, failed ${failed} (verify sharing is "Anyone with the link").`, true);
+      } else {
+        setUploadStatus('Could not load Drive link — verify sharing is set to "Anyone with the link".', true);
+      }
+    });
+
+    /* Optional Google Drive Picker API */
+    const openGooglePickerBtn = document.getElementById('openGooglePickerBtn');
+    const gApiKeyInput = document.getElementById('gApiKey');
+    const gClientIdInput = document.getElementById('gClientId');
+
+    function loadExternalScript(src) {
+      return new Promise((resolve, reject) => {
+        if (document.querySelector(`script[src="${src}"]`)) {
+          resolve();
+          return;
+        }
+        const s = document.createElement('script');
+        s.src = src;
+        s.async = true;
+        s.onload = resolve;
+        s.onerror = reject;
+        document.head.appendChild(s);
+      });
+    }
+
+    openGooglePickerBtn.addEventListener('click', async () => {
+      const apiKey = gApiKeyInput.value.trim();
+      const clientId = gClientIdInput.value.trim();
+      if (!apiKey || !clientId) {
+        setUploadStatus('Enter both Google API Key and OAuth Client ID to launch the Drive Picker.', true);
+        return;
+      }
+
+      setUploadStatus('Loading Google Drive Picker...');
+      try {
+        await Promise.all([
+          loadExternalScript('https://apis.google.com/js/api.js'),
+          loadExternalScript('https://accounts.google.com/gsi/client')
+        ]);
+
+        await new Promise(resolve => window.gapi.load('picker', resolve));
+
+        const tokenClient = window.google.accounts.oauth2.initTokenClient({
+          client_id: clientId,
+          scope: 'https://www.googleapis.com/auth/drive.readonly',
+          callback: async (tokenResponse) => {
+            if (tokenResponse.error || !tokenResponse.access_token) {
+              setUploadStatus('Google sign-in canceled or blocked.', true);
+              return;
+            }
+            const view = new window.google.picker.DocsView(window.google.picker.ViewId.DOCS_IMAGES);
+            const picker = new window.google.picker.PickerBuilder()
+              .enableFeature(window.google.picker.Feature.MULTISELECT_ENABLED)
+              .setOAuthToken(tokenResponse.access_token)
+              .setDeveloperKey(apiKey)
+              .addView(view)
+              .setCallback(async (data) => {
+                if (data.action === window.google.picker.Action.PICKED) {
+                  const docs = data.docs || [];
+                  let fetched = 0;
+                  const now = Date.now();
+                  for (let i = 0; i < docs.length; i++) {
+                    const doc = docs[i];
+                    try {
+                      const resp = await fetch(`https://www.googleapis.com/drive/v3/files/${doc.id}?alt=media`, {
+                        headers: { Authorization: `Bearer ${tokenResponse.access_token}` }
+                      });
+                      if (!resp.ok) continue;
+                      const blob = await resp.blob();
+                      const record = {
+                        id: `picker-${doc.id}-${now + i}`,
+                        kind: 'blob',
+                        blob,
+                        name: doc.name || 'Drive photo',
+                        createdAt: now + i
+                      };
+                      photos.push({ ...record, previewUrl: URL.createObjectURL(blob) });
+                      savePhotoRecord(record);
+                      fetched++;
+                    } catch {
+                      // Skip unreadable item
+                    }
+                  }
+                  renderThumbnailGrid();
+                  setUploadStatus(
+                    fetched > 0
+                      ? `Added ${fetched} ${fetched === 1 ? 'photo' : 'photos'} from Google Drive Picker.`
+                      : 'No readable photos were returned from Google Drive.',
+                    fetched === 0
+                  );
+                }
+              })
+              .build();
+            picker.setVisible(true);
+          }
+        });
+
+        tokenClient.requestAccessToken({ prompt: 'consent' });
+      } catch {
+        setUploadStatus('Could not load Google Picker scripts (requires internet access).', true);
+      }
+    });
+
+    clearPhotosBtn.addEventListener('click', () => {
+      photos.forEach(item => {
+        if (item.kind === 'blob' && item.previewUrl) URL.revokeObjectURL(item.previewUrl);
+      });
+      photos = [];
+      activePhotoIndex = 0;
+      clearPhotoStore();
+      renderThumbnailGrid();
+      setUploadStatus('Cleared all photos.');
+    });
+
+    toPage5Btn.addEventListener('click', () => {
+      if (photos.length === 0) {
+        setUploadStatus('Add at least 1 photo first to open the gallery.', true);
+        return;
+      }
+      activePhotoIndex = 0;
+      showPage('page5');
+    });
+
+    /* ==========================================================
+       Page 5: One-by-One Viewer Under Neon Pink Glow
+       ========================================================== */
+    const activePhotoImg = document.getElementById('activePhotoImg');
+    const photoCounter = document.getElementById('photoCounter');
+    const prevPhotoBtn = document.getElementById('prevPhotoBtn');
+    const nextPhotoBtn = document.getElementById('nextPhotoBtn');
+    const nextPhotoLabel = document.getElementById('nextPhotoLabel');
+    const photoFrame = document.getElementById('photoFrame');
+
+    function renderActivePhoto() {
+      if (photos.length === 0) {
+        showPage('page4');
+        return;
+      }
+      activePhotoIndex = Math.max(0, Math.min(activePhotoIndex, photos.length - 1));
+      const item = photos[activePhotoIndex];
+
+      // Retrigger reveal animation cleanly on photo change
+      activePhotoImg.style.animation = 'none';
+      activePhotoImg.offsetHeight;
+      activePhotoImg.style.animation = '';
+      activePhotoImg.src = item.previewUrl;
+      activePhotoImg.alt = item.name || `Memory ${activePhotoIndex + 1}`;
+
+      photoCounter.textContent = `${activePhotoIndex + 1} / ${photos.length}`;
+      const isLast = activePhotoIndex === photos.length - 1;
+      nextPhotoLabel.textContent = isLast ? 'Finish' : 'Next photo';
+    }
+
+    function stepPrevPhoto() {
+      if (activePhotoIndex > 0) {
+        activePhotoIndex -= 1;
+        renderActivePhoto();
+      } else {
+        showPage('page4');
+      }
+    }
+
+    function stepNextPhoto() {
+      if (activePhotoIndex < photos.length - 1) {
+        activePhotoIndex += 1;
+        renderActivePhoto();
+      } else {
+        showPage('page6');
+      }
+    }
+
+    prevPhotoBtn.addEventListener('click', stepPrevPhoto);
+    nextPhotoBtn.addEventListener('click', stepNextPhoto);
+
+    // Keyboard arrow navigation on Page 5
+    window.addEventListener('keydown', (e) => {
+      if (currentPageId !== 'page5') return;
+      if (e.key === 'ArrowRight') stepNextPhoto();
+      if (e.key === 'ArrowLeft') stepPrevPhoto();
+    });
+
+    // Touch swipe navigation on Page 5
+    let touchStartX = 0;
+    photoFrame.addEventListener('touchstart', (e) => {
+      touchStartX = e.changedTouches[0].clientX;
+    }, { passive: true });
+    photoFrame.addEventListener('touchend', (e) => {
+      const dx = e.changedTouches[0].clientX - touchStartX;
+      if (Math.abs(dx) > 48) {
+        if (dx < 0) stepNextPhoto();
+        else stepPrevPhoto();
+      }
+    }, { passive: true });
+
+    /* ==========================================================
+       Page 6: Finale Actions
+       ========================================================== */
+    document.getElementById('backToGalleryBtn').addEventListener('click', () => {
+      if (photos.length > 0) {
+        activePhotoIndex = 0;
+        showPage('page5');
+      } else {
+        showPage('page4');
+      }
+    });
+
+    document.getElementById('replayStartBtn').addEventListener('click', () => {
+      resetQuestionState();
+      showPage('page1');
+      triggerLoveBomb();
+    });
+
+    // Boot saved gallery
+    loadSavedPhotos();
+  </script>
+</body>
+</html>
